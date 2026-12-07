@@ -1,0 +1,42 @@
+{
+  "format": "pixel-pet/1",
+  "name": "Mochi",
+  "type": "sprite",
+  "sheet": "mochi.png",
+  "frame": {
+    "w": 20,
+    "h": 16
+  },
+  "anchor": {
+    "x": 10,
+    "y": 15
+  },
+  "scale": 4,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 2,
+      "fps": 1.5
+    },
+    "wave": {
+      "row": 1,
+      "frames": 2,
+      "fps": 4
+    },
+    "sleep": {
+      "row": 2,
+      "frames": 2,
+      "fps": 1
+    },
+    "cheer": {
+      "row": 3,
+      "frames": 2,
+      "fps": 5
+    },
+    "run": {
+      "row": 4,
+      "frames": 2,
+      "fps": 8
+    }
+  }
+}

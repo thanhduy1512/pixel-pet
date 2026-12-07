@@ -1,0 +1,95 @@
+/* Transparent overlay: only the pet, its bubble and buttons are visible. Colours come from shared tokens,
+   overridden per UI style by appearance.js (--px-* colours and fonts, --pet-* shape: radius, border, shadow, blur, on = text on accent). */
+
+.bubble {
+  position: absolute; left: 0; top: 0; max-width: 270px; box-sizing: border-box;
+  padding: 10px 12px; background: var(--px-bg-2); color: var(--px-ink);
+  border: var(--pet-border, 2px) solid var(--px-accent); box-shadow: var(--pet-shadow, 3px 3px 0 var(--px-bg));
+  border-radius: var(--pet-radius, 0); -webkit-backdrop-filter: var(--pet-blur, none); backdrop-filter: var(--pet-blur, none);
+  font: 500 var(--px-text-sm)/1.4 var(--px-font-sans); user-select: none; -webkit-user-select: none;
+}
+.bubble[hidden] { display: none; }
+.bubble p { margin: 0 0 6px; }
+.bubble p:last-child { margin-bottom: 0; }
+.bubble.snip { width: 240px; }
+.bubble .snipped { opacity: .75; font-size: .92em; word-break: break-word; }
+.bubble b { color: var(--px-accent); }
+.bubble .err { color: var(--px-ink-2); font-size: var(--px-text-xs); }
+.bubble.zz { padding: 4px 8px; font: var(--px-text-xs) var(--px-font-mono); color: var(--px-ink-2); border-color: var(--px-line); }
+.bubble.alarm { border-width: 3px; animation: buzz .5s steps(2) infinite; }
+@keyframes buzz { 50% { border-color: var(--px-ink); } }
+
+.bubble input {
+  width: 100%; box-sizing: border-box; margin: 2px 0 8px; padding: 6px 8px;
+  background: var(--px-bg); color: var(--px-ink); border: 1px solid var(--px-line);
+  font: var(--px-text-sm) var(--px-font-mono); user-select: text; -webkit-user-select: text;
+}
+.bubble input:focus { outline: var(--px-focus); outline-offset: -1px; }
+.bubble .row { display: flex; gap: 6px; justify-content: flex-end; }
+.bubble button {
+  min-height: 28px; padding: 4px 10px; cursor: pointer;
+  background: var(--px-bg-3); color: var(--px-ink); border: 1px solid var(--px-line);
+  font: 600 var(--px-text-xs) var(--px-font-sans);
+}
+.bubble .row button:last-child { background: var(--px-accent); color: var(--pet-on, var(--px-bg)); border-color: var(--px-accent); }
+.bubble button:focus-visible { outline: var(--px-focus); }
+
+/* input with ghost suggestion (Tab fills it) + mic */
+.bubble .field { display: flex; gap: 4px; align-items: stretch; margin: 2px 0 6px; }
+.bubble .wrap { position: relative; flex: 1; background: var(--px-bg); border: 1px solid var(--px-line); }
+.bubble .wrap input { position: relative; margin: 0; border: 0; background: transparent; }
+.bubble .ghost {
+  position: absolute; inset: 0; padding: 6px 8px; overflow: hidden; white-space: pre; pointer-events: none;
+  font: var(--px-text-sm) var(--px-font-mono); color: var(--px-ink-3);
+}
+.bubble .ghost span { color: transparent; }   /* the typed text, drawn invisibly so the suggestion lines up after it */
+.bubble .ghost mark { color: transparent; background: color-mix(in srgb, var(--px-accent) 35%, transparent); border-radius: 2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--px-accent) 55%, transparent); }
+.bubble .det { display: flex; align-items: center; gap: 6px; margin: -2px 0 8px; font-size: var(--px-text-xs); color: var(--px-ink-2); }
+.bubble .det[hidden] { display: none; }
+.bubble .det button { min-height: 18px; width: 18px; padding: 0; line-height: 1; background: transparent; color: var(--px-ink-2); border: 1px solid var(--px-line); }
+.bubble .ghost i { font-style: normal; margin-left: 6px; padding: 0 4px; border: 1px solid var(--px-line); font-size: 10px; }
+.bubble button.mic { width: 30px; padding: 0; display: grid; place-items: center; background: var(--px-bg-3); color: var(--px-ink); border: 1px solid var(--px-line); }
+.bubble button.mic.on { background: var(--px-accent); color: var(--pet-on, var(--px-bg)); animation: buzz .6s steps(2) infinite; }
+.bubble svg, .tools svg { width: 14px; height: 14px; fill: currentColor; shape-rendering: crispEdges; }
+
+/* history feed */
+.bubble .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.bubble .chips:empty { display: none; }
+.bubble .chips button {
+  min-height: 24px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  background: var(--px-bg); color: var(--px-ink-2); border: 1px dashed var(--px-line); font: var(--px-text-xs) var(--px-font-mono);
+}
+.bubble .chips button:hover { color: var(--px-ink); border-color: var(--px-accent); }
+
+/* tasks left */
+.bubble.list { width: 270px; }
+.bubble .tasks { list-style: none; margin: 0 0 8px; padding: 0; max-height: 220px; overflow-y: auto; }
+.bubble .tasks li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--px-line); }
+.bubble .tasks span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.bubble .tasks em { font: normal var(--px-text-xs) var(--px-font-mono); color: var(--px-ink-2); white-space: nowrap; }
+.bubble .tasks li.late em { color: var(--px-accent); }
+.bubble button.tick { flex: none; width: 18px; min-height: 18px; height: 18px; padding: 0; background: var(--px-bg); border: 2px solid var(--px-ink-2); }
+.bubble button.tick:hover { background: var(--px-accent); border-color: var(--px-accent); }
+
+/* hover toolbar beside Dexter */
+.tools { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; gap: 4px; }
+.tools[hidden] { display: none; }
+.tools button {
+  position: relative; width: 28px; height: 28px; padding: 0; display: grid; place-items: center; cursor: pointer;
+  background: var(--px-bg-2); color: var(--px-ink); border: var(--pet-border, 2px) solid var(--px-accent); box-shadow: var(--pet-shadow-sm, 2px 2px 0 var(--px-bg));
+  -webkit-backdrop-filter: var(--pet-blur, none); backdrop-filter: var(--pet-blur, none);
+  font: 700 16px/1 var(--px-font-mono);
+}
+.tools button:hover { background: var(--px-accent); color: var(--pet-on, var(--px-bg)); }
+.tools .badge {
+  position: absolute; top: -7px; right: -8px; min-width: 14px; height: 14px; padding: 0 2px; box-sizing: border-box;
+  background: var(--px-accent); color: var(--pet-on, var(--px-bg)); font: 700 9px/14px var(--px-font-mono); text-align: center;
+}
+.tools .badge[hidden] { display: none; }
+
+/* shape from the chosen UI style */
+.bubble input, .bubble button, .bubble .wrap, .tools button, .tools .badge, .bubble .ghost i { border-radius: var(--pet-radius-sm, 0); }
+.bubble .wrap input { border-radius: 0; }
+.bubble button.tick { border-radius: var(--pet-radius-xs, 0); }
+.tools.row { flex-direction: row; }     /* buttons under (or over) the pet */
+.bubble.ask { width: 270px; }   /* room to type a task with its date */

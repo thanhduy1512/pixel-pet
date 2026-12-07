@@ -1,0 +1,10 @@
+{
+  "format": "pixel-pet/1",
+  "name": "Night Dexter",
+  "type": "dexter",
+  "appearance": {
+    "size": 3,
+    "outfit": "dream",
+    "look": { "hairStyle": "spiky", "accessory": "headband" }
+  }
+}

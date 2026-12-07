@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>Pixel Pet</string>
+  <key>CFBundleDisplayName</key><string>Pixel Pet</string>
+  <key>CFBundleIdentifier</key><string>com.thanhduy1512.pixelpet</string>
+  <key>CFBundleExecutable</key><string>PixelPet</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>__VERSION__</string>
+  <key>CFBundleVersion</key><string>__BUILD__</string>
+  <key>NSHumanReadableCopyright</key><string>© 2026 thanhduy1512</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSMicrophoneUsageDescription</key><string>Dexter listens when you press the mic button to add a task by voice.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>Turns what you say into the task text. Uses on-device recognition when your Mac supports it.</string>
+</dict>
+</plist>

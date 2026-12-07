@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pixel Pet</title>
+<!-- In the app bundle these sit next to this file (build.sh copies them from shared/). In a browser they load from shared/. -->
+<link rel="stylesheet" href="pixel-ui.css" onerror="this.onerror=null;this.href='../../shared/pixel-ui.css'">
+<link rel="stylesheet" href="pet.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent !important; }
+  canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="bubble" class="bubble" hidden></div>
+<div id="tools" class="tools" hidden></div>
+<script src="dexter.js"></script>
+<script>if (!window.DexterPixel) document.write('<script src="../../shared/dexter.js"><\/script>');</script>
+<script src="appearance.js"></script>
+<script src="pet.js"></script>
+</body>
+</html>

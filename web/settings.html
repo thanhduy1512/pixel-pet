@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pixel Pet Settings</title>
+<link rel="stylesheet" href="pixel-ui.css" onerror="this.onerror=null;this.href='../../shared/pixel-ui.css'">
+<link rel="stylesheet" href="pet.css">
+<style>
+  html, body { margin: 0; height: 100%; background: var(--px-bg); color: var(--px-ink); font: var(--px-text-sm)/1.4 var(--px-font-sans); }
+  body { display: grid; grid-template-columns: 230px 1fr; overflow: hidden; }
+  aside { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: var(--px-bg-2); border-right: 1px solid var(--px-line); padding: 16px; }
+  #preview { display: block; width: 200px; height: 250px; image-rendering: pixelated; background: var(--px-bg); border: 1px solid var(--px-line); }
+  aside small { color: var(--px-ink-3); font: var(--px-text-xs) var(--px-font-mono); }
+  main { overflow-y: auto; padding: 16px 20px 72px; }
+  h2 { margin: 18px 0 8px; font: var(--px-text-xs) var(--px-font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--px-ink-2); }
+  h2:first-child { margin-top: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  input[type=range] { flex: 1; accent-color: var(--px-accent); }
+  #sizeLabel { width: 64px; font: var(--px-text-xs) var(--px-font-mono); color: var(--px-ink-2); }
+  .outfits { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .outfit { padding: 4px 2px 2px; background: var(--px-bg-2); border: 2px solid var(--px-line); color: var(--px-ink-2); cursor: pointer; font: 10px var(--px-font-mono); }
+  .outfit canvas { display: block; width: 56px; height: 80px; margin: 0 auto 2px; image-rendering: pixelated; }
+  .outfit[aria-pressed=true], .chip[aria-pressed=true] { border-color: var(--px-accent); color: var(--px-ink); }
+  .swatch { width: 26px; height: 26px; padding: 0; border: 2px solid var(--px-line); cursor: pointer; }
+  .swatch[aria-pressed=true] { outline: 2px solid var(--px-accent); outline-offset: 2px; }
+  .swatch.none { background: repeating-linear-gradient(45deg, var(--px-bg-3) 0 4px, var(--px-bg-2) 4px 8px); }
+  .chip { min-height: 28px; padding: 3px 10px; background: var(--px-bg-2); border: 2px solid var(--px-line); color: var(--px-ink-2); cursor: pointer; font: var(--px-text-xs) var(--px-font-sans); }
+  .chip[data-key] { text-transform: capitalize; }
+  .colors label { display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 3px; background: var(--px-bg-2); border: 1px solid var(--px-line); font-size: var(--px-text-xs); }
+  .colors input { width: 28px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .pets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .pet { position: relative; width: 84px; padding: 4px 2px 4px; background: var(--px-bg-2); border: 2px solid var(--px-line); color: var(--px-ink-2); cursor: pointer; font: 10px var(--px-font-mono); overflow-wrap: anywhere; }
+  .pet canvas { display: block; width: 56px; height: 80px; margin: 0 auto 2px; image-rendering: pixelated; }
+  .pet[aria-pressed=true] { border-color: var(--px-accent); color: var(--px-ink); }
+  .pet .x { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; padding: 0; line-height: 14px; background: var(--px-bg); color: var(--px-ink-2); border: 1px solid var(--px-line); cursor: pointer; font: 12px var(--px-font-mono); }
+  .pet .x:hover { color: var(--px-ink); border-color: var(--px-accent); }
+  .msg { margin: 6px 0 0; font-size: var(--px-text-xs); color: var(--px-ink-2); }
+  .msg.err { color: var(--px-accent); }
+  .sample { width: 200px; pointer-events: none; }
+  .sample .bubble, .sample .tools { position: static; transform: none; }
+  .sample .tools { margin-top: 8px; justify-content: center; }
+  .theme i { display: inline-block; width: 10px; height: 10px; margin-right: 2px; vertical-align: -1px; border: 1px solid var(--px-line); }
+  .theme i:last-of-type { margin-right: 6px; }
+  .tc label { display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 3px; background: var(--px-bg-2); border: 1px solid var(--px-line); font-size: var(--px-text-xs); }
+  .tc input[type=color] { width: 28px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .sub { margin: 10px 0 4px; font-size: var(--px-text-xs); color: var(--px-ink-3); }
+  .key { display: inline-block; min-width: 64px; padding: 4px 10px; background: var(--px-bg-2); border: 2px solid var(--px-line); color: var(--px-ink); text-align: center; font: 600 var(--px-text-sm) var(--px-font-mono); }
+  .key.rec { border-color: var(--px-accent); color: var(--px-accent); }
+  .note { margin: 8px 0 0; font-size: var(--px-text-xs); color: var(--px-ink-3); max-width: 46em; }
+  .tabs { position: sticky; top: -16px; z-index: 1; display: flex; gap: 4px; margin: -16px -20px 14px; padding: 10px 20px 0; background: var(--px-bg); border-bottom: 1px solid var(--px-line); }
+  .tabs button { min-height: 32px; margin-bottom: -1px; padding: 4px 14px; background: none; border: 1px solid transparent; color: var(--px-ink-2); cursor: pointer; font: 600 var(--px-text-xs) var(--px-font-sans); }
+  .tabs button[aria-selected=true] { background: var(--px-bg-2); border-color: var(--px-line); border-bottom-color: var(--px-bg-2); color: var(--px-ink); }
+  [hidden] { display: none !important; }
+  footer { position: fixed; right: 0; bottom: 0; left: 230px; display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; background: var(--px-bg); border-top: 1px solid var(--px-line); }
+  footer button { min-height: 32px; padding: 4px 16px; background: var(--px-bg-3); color: var(--px-ink); border: 1px solid var(--px-line); cursor: pointer; font: 600 var(--px-text-xs) var(--px-font-sans); }
+  footer button:last-child { background: var(--px-accent); color: var(--px-bg); border-color: var(--px-accent); }
+  button:focus-visible, input:focus-visible { outline: var(--px-focus); }
+</style>
+</head>
+<body>
+<aside>
+  <canvas id="preview" aria-label="Preview of Dexter"></canvas>
+  <small>Preview at real size · changes apply live</small>
+  <small id="petName"></small>
+  <div class="sample" id="sample" aria-hidden="true">
+    <div class="bubble"><p>When is <b>send the invoice</b> due?</p>
+      <div class="field"><div class="wrap"><div class="ghost"><span>in </span>30m<i>Tab</i></div><input value="in " readonly tabindex="-1"></div><button class="mic" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v1h1v7h-1v1H6V9H5V2h1zM3 7h1v2h1v1h1v1h4v-1h1V9h1V7h1v2h-1v1h-1v1h-2v2h2v1H5v-1h2v-2H5v-1H4V9H3z"/></svg></button></div>
+      <div class="row"><button tabindex="-1">Back</button><button tabindex="-1">Set alarm</button></div></div>
+    <div class="tools row"><button tabindex="-1">+</button><button tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v1h1v7h-1v1H6V9H5V2h1zM3 7h1v2h1v1h1v1h4v-1h1V9h1V7h1v2h-1v1h-1v1h-2v2h2v1H5v-1h2v-2H5v-1H4V9H3z"/></svg></button><button tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h2v2H2zM6 3h8v2H6zM2 7h2v2H2zM6 7h8v2H6zM2 11h2v2H2zM6 11h8v2H6z"/></svg><span class="badge">3</span></button></div>
+  </div>
+</aside>
+<main>
+  <nav class="tabs" role="tablist" aria-label="Settings">
+    <button role="tab" id="tab-pet" data-tab="pet" aria-controls="panel-pet" aria-selected="true">Pet</button>
+    <button role="tab" id="tab-style" data-tab="style" aria-controls="panel-style" aria-selected="false" tabindex="-1">Style</button>
+    <button role="tab" id="tab-snip" data-tab="snip" aria-controls="panel-snip" aria-selected="false" tabindex="-1">Snip hotkey</button>
+  </nav>
+  <div role="tabpanel" id="panel-pet" aria-labelledby="tab-pet">
+  <h2>Pet</h2>
+  <div class="pets" id="pets"></div>
+  <div class="row pet-actions">
+    <button class="chip" id="import">Import pet…</button>
+    <button class="chip" id="export">Export…</button>
+    <button class="chip" id="template" title="A starter folder to make your own pet, with a prompt for another AI">Download template</button>
+    <input type="file" id="file" accept=".json,image/*" multiple hidden>
+  </div>
+  <p class="msg" id="petMsg" hidden></p>
+
+  <h2>Size</h2>
+  <div class="row"><input id="size" type="range" min="1" max="6" step="1" aria-label="Size"><span id="sizeLabel"></span></div>
+
+  <div id="dexterOnly">
+  <h2>Look</h2>
+  <div class="row"><button class="chip" id="randomLook">Random look</button></div>
+  <h2>Outfit</h2>
+  <div class="outfits" id="outfits"></div>
+  <div id="customBox" hidden>
+    <h2>Custom colours</h2>
+    <div class="row colors" id="colors"></div>
+  </div>
+
+  <h2>Skin</h2>
+  <div class="row" id="skin"></div>
+  <h2>Hair colour</h2>
+  <div class="row" id="hair"></div>
+  <h2>Hair style</h2>
+  <div class="row" id="hairStyle"></div>
+  <h2>Accessory</h2>
+  <div class="row" id="accessory"></div>
+  <div id="accColorBox">
+    <h2>Accessory colour</h2>
+    <div class="row" id="accessoryColor"></div>
+  </div>
+  </div>
+  </div>
+  <div role="tabpanel" id="panel-style" aria-labelledby="tab-style" hidden>
+  <h2>Buttons</h2>
+  <div class="row">
+    <button class="chip" data-ui="toolbar" data-v="below">Below the pet</button>
+    <button class="chip" data-ui="toolbar" data-v="side">Beside the pet</button>
+  </div>
+
+  <h2>Style</h2>
+  <div class="row" id="themes"></div>
+  <div id="customTheme" hidden>
+    <p class="sub">Colours</p>
+    <div class="row tc">
+      <label><input type="color" data-tc="bg">background</label>
+      <label><input type="color" data-tc="ink">text</label>
+      <label><input type="color" data-tc="accent">accent</label>
+    </div>
+    <p class="sub">Corners</p>
+    <div class="row"><input id="radius" type="range" min="0" max="20" step="1" aria-label="Corner roundness"><span id="radiusLabel" class="sub"></span></div>
+    <p class="sub">Font</p>
+    <div class="row" id="fonts"></div>
+  </div>
+  <div id="randomTheme" hidden><p class="sub">A new random style each time you shuffle.</p><button class="chip" id="shuffle">Shuffle</button></div>
+
+  </div>
+  <section role="tabpanel" id="panel-snip" aria-labelledby="tab-snip" hidden>
+  <h2>Snip hotkey</h2>
+  <div class="row">
+    <span class="key" id="snipKey" aria-live="polite"></span>
+    <button class="chip" id="snipChange">Change…</button>
+    <button class="chip" id="snipReset">Reset to ⇧⌘4</button>
+  </div>
+  <p class="msg" id="snipMsg" role="status" hidden></p>
+  <p class="note">Drag a box on screen and the text in it is copied. ⇧⌘4 is also macOS's own area-screenshot shortcut: turn that off in System Settings → Keyboard → Keyboard Shortcuts → Screenshots. The standalone Snip app can't hold the same combo at the same time, so quit it or give one of them another combo.</p>
+  </section>
+
+</main>
+<footer>
+  <button id="reset">Reset to default</button>
+  <button id="done">Done</button>
+</footer>
+<script src="dexter.js"></script>
+<script>if (!window.DexterPixel) document.write('<script src="../../shared/dexter.js"><\/script>');</script>
+<script src="appearance.js"></script>
+<script src="template.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>
